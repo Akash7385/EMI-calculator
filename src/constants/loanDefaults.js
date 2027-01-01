@@ -1,7 +1,4 @@
-/**
- * Approved loan input bounds and default values.
- * Shared across UI controls, sliders, and validation logic.
- */
+
 export const LOAN_LIMITS = {
   principal: {
     min: 10000,
