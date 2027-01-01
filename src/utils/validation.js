@@ -1,19 +1,8 @@
-/**
- * Validation utilities for loan calculator inputs.
- * Shares approved boundaries with the UI via LOAN_LIMITS.
- */
 
 import { LOAN_LIMITS } from '../constants/loanDefaults.js';
 
 const numberFormatter = new Intl.NumberFormat('en-IN');
 
-/**
- * Strictly parses a raw numeric or string input without silently converting
- * empty strings, whitespace, null, undefined, or booleans into zero.
- *
- * @param {unknown} rawValue - Raw input from form state or caller.
- * @returns {{ status: 'empty' | 'invalid' | 'valid', value?: number }} Parse result.
- */
 function parseStrictNumber(rawValue) {
   if (rawValue === null || rawValue === undefined) {
     return { status: 'empty' };
@@ -41,12 +30,7 @@ function parseStrictNumber(rawValue) {
   return { status: 'invalid' };
 }
 
-/**
- * Validates the loan principal amount against approved limits.
- *
- * @param {unknown} rawValue - Raw principal input.
- * @returns {string | null} Error message or null when valid.
- */
+
 function validatePrincipal(rawValue) {
   const { min, max } = LOAN_LIMITS.principal;
   const parsed = parseStrictNumber(rawValue);
@@ -74,12 +58,6 @@ function validatePrincipal(rawValue) {
   return null;
 }
 
-/**
- * Validates the annual interest rate against approved limits.
- *
- * @param {unknown} rawValue - Raw annual interest rate input.
- * @returns {string | null} Error message or null when valid.
- */
 function validateAnnualRate(rawValue) {
   const { min, max } = LOAN_LIMITS.annualRate;
   const parsed = parseStrictNumber(rawValue);
@@ -107,12 +85,7 @@ function validateAnnualRate(rawValue) {
   return null;
 }
 
-/**
- * Validates the loan tenure in months against approved limits and whole-number constraint.
- *
- * @param {unknown} rawValue - Raw tenure input in months.
- * @returns {string | null} Error message or null when valid.
- */
+
 function validateTenureMonths(rawValue) {
   const { min, max } = LOAN_LIMITS.tenureMonths;
   const parsed = parseStrictNumber(rawValue);
@@ -144,22 +117,6 @@ function validateTenureMonths(rawValue) {
   return null;
 }
 
-/**
- * Validates all loan calculator inputs and returns a predictable result structure.
- *
- * @param {object} inputs - Raw loan input values.
- * @param {number | string} inputs.principal - Principal loan amount.
- * @param {number | string} inputs.annualRate - Annual interest rate (%).
- * @param {number | string} inputs.tenureMonths - Loan tenure in months.
- * @returns {{
- *   isValid: boolean,
- *   errors: {
- *     principal: string | null,
- *     annualRate: string | null,
- *     tenureMonths: string | null
- *   }
- * }} Validation summary with per-field error messages.
- */
 export function validateLoanInputs(inputs = {}) {
   const safeInputs = inputs && typeof inputs === 'object' ? inputs : {};
 
