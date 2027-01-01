@@ -1,0 +1,12 @@
+/* Custom fintech design tokens and overrides (to be expanded in UI phase). */
+:root {
+  --emi-bg: #f4f7fb;
+  --emi-surface: #ffffff;
+  --emi-text-primary: #0f172a;
+  --emi-text-secondary: #64748b;
+}
+
+body {
+  background-color: var(--emi-bg);
+  color: var(--emi-text-primary);
+}
